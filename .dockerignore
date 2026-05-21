@@ -1,4 +1,12 @@
 *
+# Common excludes (kept for clarity even though '*' ignores all by default)
+.git/
+node_modules/
+dist/
+build/
+coverage/
+*.log*
+.env*
 !target/*-runner
 !target/*-runner.jar
 !target/lib/*
