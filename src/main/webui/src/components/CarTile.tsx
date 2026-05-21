@@ -6,22 +6,23 @@ interface CarTileProps {
 }
 
 const CarTile = ({ car, onSelect }: CarTileProps) => {
+  const getFallbackImage = () => {
+    const base = window.location.pathname.startsWith('/quinoa') ? '/quinoa' : '';
+    return `${base}/images/default-car.svg`;
+  };
+
+  const imageSrc = car.imageUrl ? car.imageUrl : getFallbackImage();
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white/90 shadow-soft transition hover:-translate-y-1">
       <div className="relative h-44 overflow-hidden">
-        {car.imageUrl ? (
-          <img
-            src={car.imageUrl}
-            alt={`${car.make} ${car.model}`}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center bg-gradient-to-br from-clay/50 to-parchment">
-            <span className="text-sm uppercase tracking-[0.3em] text-ink/40">No image</span>
-          </div>
-        )}
+        <img
+          src={imageSrc}
+          alt={`${car.manufacturer} ${car.model}`}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
         <div className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">
           ${car.dailyRate.toFixed(0)}/day
         </div>
